@@ -337,3 +337,331 @@ input[type="submit"]:active {
   width: auto;
   object-fit: contain;
 }
+
+/* ==============================
+   LAB 10 - SKILL PROGRESS MOD.
+   ============================== */
+
+.progress-section {
+  padding-top: 40px;
+}
+
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.progress-info-card,
+.xp-progress-card,
+.stat-card,
+.skill-column {
+  background: var(--custom-card-bg);
+  border: 1px solid var(--custom-border);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.progress-info-card {
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.progress-info-card:hover,
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--custom-accent);
+}
+
+.progress-info-card h3 {
+  color: var(--custom-text);
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.xp-number,
+.level-number,
+.rank-number {
+  color: var(--custom-accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.xp-number span {
+  font-size: 16px;
+}
+
+/* XP Progress Bar */
+
+.xp-progress-card {
+  margin-bottom: 25px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.progress-heading h3 {
+  color: var(--custom-heading);
+  font-size: 19px;
+  margin: 0;
+}
+
+.progress-heading span {
+  color: var(--custom-accent);
+  font-weight: 600;
+}
+
+.xp-progress-bar {
+  width: 100%;
+  height: 15px;
+  background: #303b4e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.xp-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f48fb1, #d65f91);
+  border-radius: 20px;
+  animation: xp-fill-animation 1.5s ease;
+}
+
+@keyframes xp-fill-animation {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.progress-message {
+  color: var(--custom-text);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+/* Skill Statistics */
+
+.skill-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.stat-card h3 {
+  color: var(--custom-accent);
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-card p {
+  color: var(--custom-text);
+  margin: 0;
+}
+
+/* Skill Kanban Board */
+
+.skill-board h2 {
+  color: var(--custom-heading);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.skill-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.skill-column {
+  min-height: 250px;
+}
+
+.skill-column > h3 {
+  color: var(--custom-accent);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--custom-border);
+}
+
+.skill-card {
+  background: #101827;
+  border: 1px solid var(--custom-border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  background: #26334a;
+}
+
+.skill-card h4 {
+  color: var(--custom-heading);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.skill-status {
+  display: inline-block;
+  color: #ffffff;
+  background: var(--custom-accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.skill-card p {
+  color: var(--custom-accent);
+  font-weight: 700;
+  margin: 12px 0 0;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 991px) {
+  .skill-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .progress-overview,
+  .skill-statistics,
+  .skill-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .progress-info-card,
+  .stat-card {
+    padding: 20px;
+  }
+}
+
+/* ==============================
+   LAB 10 - ANIMATED GRADIENT
+   ============================== */
+
+.services-page #services {
+  background: linear-gradient(
+    135deg,
+    #101827,
+    #39243b,
+    #702e55,
+    #182438,
+    #101827
+  );
+  background-size: 300% 300%;
+  animation: gradient-movement 10s ease infinite;
+  border-radius: 20px;
+}
+
+@keyframes gradient-movement {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.services-page #services .service-item {
+  background: rgba(16, 24, 39, 0.75);
+  border: 1px solid rgba(244, 143, 177, 0.3);
+  border-radius: 15px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.services-page #services .service-item:hover {
+  transform: translateY(-8px);
+  border-color: #f48fb1;
+}
+
+/* ==============================
+   LAB 10 - ANIMATED ABOUT SHAPES
+   ============================== */
+
+.about {
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before,
+.about::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(244, 143, 177, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about::before {
+  top: 100px;
+  right: 8%;
+  border-radius: 50%;
+  animation: float-circle 6s ease-in-out infinite;
+}
+
+.about::after {
+  bottom: 80px;
+  left: 7%;
+  border-radius: 25px;
+  transform: rotate(45deg);
+  animation: float-square 7s ease-in-out infinite;
+}
+
+@keyframes float-circle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes float-square {
+  0%, 100% {
+    transform: rotate(45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(65deg) translateY(-25px);
+  }
+}
