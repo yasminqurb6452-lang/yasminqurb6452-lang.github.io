@@ -1,5 +1,9 @@
+
 :root {
   --accent-color: #f48fb1;
+  --nav-hover-color: #f48fb1;
+  --nav-dropdown-hover-color: #f48fb1;
+
   --custom-accent: #f48fb1;
   --custom-accent-dark: #d65f91;
   --custom-bg: #101827;
@@ -180,8 +184,8 @@ input[type="submit"]:active {
 
 /* Services lists */
 
-.services ul:not(.navmenu ul),
-.services ol {
+.services-page main ul:not(.navmenu ul),
+.services-page main ol {
   padding: 20px 25px 20px 45px;
   border-radius: 14px;
   background: var(--custom-card-bg);
@@ -189,31 +193,31 @@ input[type="submit"]:active {
   margin-bottom: 25px;
 }
 
-.services ul:not(.navmenu ul) li {
+.services-page main ul:not(.navmenu ul) li {
   list-style: none;
   position: relative;
   padding: 8px 0;
 }
 
-.services ul:not(.navmenu ul) li::before {
+.services-page main ul:not(.navmenu ul) li::before {
   content: "◆";
   color: var(--custom-accent);
   position: absolute;
   left: -25px;
 }
 
-.services ol {
+.services-page main ol {
   counter-reset: custom-counter;
   list-style: none;
 }
 
-.services ol li {
+.services-page main ol li {
   counter-increment: custom-counter;
   position: relative;
   padding: 10px 0;
 }
 
-.services ol li::before {
+.services-page main ol li::before {
   content: counter(custom-counter);
   position: absolute;
   left: -30px;
@@ -223,10 +227,10 @@ input[type="submit"]:active {
 
 /* Nested lists */
 
-.services ul ul,
-.services ol ul,
-.services ul ol,
-.services ol ol {
+.services-page main ul ul,
+.services-page main ol ul,
+.services-page main ul ol,
+.services-page main ol ol {
   background: rgba(244, 143, 177, 0.08);
   border: none;
   border-left: 3px solid var(--custom-accent);
@@ -238,7 +242,7 @@ input[type="submit"]:active {
 
 /* Services table */
 
-.services table {
+.services-page table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -248,28 +252,28 @@ input[type="submit"]:active {
   border: 1px solid var(--custom-border);
 }
 
-.services table th,
-.services table td {
+.services-page table th,
+.services-page table td {
   padding: 16px;
   text-align: center;
   border: 1px solid var(--custom-border);
 }
 
-.services table thead th {
+.services-page table thead th {
   background: var(--custom-accent-dark);
   color: #ffffff;
   font-weight: 700;
 }
 
-.services table tbody tr:nth-child(even) {
+.services-page table tbody tr:nth-child(even) {
   background: rgba(244, 143, 177, 0.08);
 }
 
-.services table tbody tr:nth-child(odd) {
+.services-page table tbody tr:nth-child(odd) {
   background: var(--custom-card-bg);
 }
 
-.services table tbody tr:hover {
+.services-page table tbody tr:hover {
   background: rgba(244, 143, 177, 0.18);
   transition: background 0.3s ease;
 }
@@ -295,8 +299,8 @@ input[type="submit"]:active {
     padding: 18px;
   }
 
-  .services table th,
-  .services table td {
+  .services-page table th,
+  .services-page table td {
     padding: 10px;
     font-size: 14px;
   }
