@@ -332,3 +332,8 @@ input[type="submit"]:active {
 .navmenu a.active {
   color: #f48fb1 !important;
 }
+.logo img {
+  max-height: 45px;
+  width: auto;
+  object-fit: contain;
+}
