@@ -305,3 +305,30 @@ input[type="submit"]:active {
     font-size: 14px;
   }
 }
+
+.hero p .typed {
+  border-bottom: 2px solid #f48fb1 !important;
+}
+
+.hero p .typed-cursor {
+  color: #f48fb1 !important;
+}
+
+.hero p .typed {
+  border-bottom: 2px solid #f48fb1 !important;
+}
+
+.hero p .typed-cursor {
+  color: #f48fb1 !important;
+}
+
+
+.mobile-nav-toggle {
+  color: #f48fb1 !important;
+}
+
+
+.navmenu a:hover,
+.navmenu a.active {
+  color: #f48fb1 !important;
+}
