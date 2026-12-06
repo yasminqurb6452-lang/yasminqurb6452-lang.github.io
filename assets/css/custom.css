@@ -1,0 +1,303 @@
+:root {
+  --accent-color: #f48fb1;
+  --custom-accent: #f48fb1;
+  --custom-accent-dark: #d65f91;
+  --custom-bg: #101827;
+  --custom-card-bg: #182438;
+  --custom-text: #e4eaf3;
+  --custom-heading: #ffffff;
+  --custom-border: rgba(244, 143, 177, 0.25);
+}
+
+/* Typography */
+
+body {
+  font-family: "Roboto", sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", sans-serif;
+  color: var(--custom-heading);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.7rem; }
+h4 { font-size: 1.35rem; }
+h5 { font-size: 1.15rem; }
+h6 { font-size: 1rem; }
+
+p {
+  color: var(--custom-text);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* Links */
+
+a {
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+a:not(.logo):not(.navmenu a):not(.btn):not(.glightbox):not(.credits a) {
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--custom-accent);
+}
+
+/* Buttons */
+
+button,
+.btn,
+input[type="submit"] {
+  border-radius: 12px;
+  padding: 10px 22px;
+  border: 1px solid var(--custom-accent);
+  transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+  background-color: var(--custom-accent);
+  color: var(--custom-bg);
+  transform: translateY(-2px);
+}
+
+button:active,
+.btn:active,
+input[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* Navigation */
+
+#header {
+  background: rgba(16, 24, 39, 0.95);
+  border-bottom: 1px solid var(--custom-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navmenu a {
+  border-radius: 8px;
+  padding: 8px 14px;
+  transition: all 0.3s ease;
+}
+
+.navmenu a:hover,
+.navmenu a.active {
+  color: var(--custom-accent);
+  background: rgba(244, 143, 177, 0.10);
+}
+
+/* About, Resume and Portfolio */
+
+.about,
+.resume,
+.portfolio {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.about .content,
+.about .about-info,
+.resume .resume-item,
+.portfolio .portfolio-content {
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--custom-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.resume .resume-item {
+  padding-left: 25px;
+}
+
+.portfolio .portfolio-content {
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio .portfolio-content:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(244, 143, 177, 0.12);
+}
+
+.portfolio .portfolio-content img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+}
+
+/* Portfolio filters */
+
+.portfolio-filters li {
+  border-radius: 10px;
+  padding: 8px 16px;
+  margin: 5px;
+  transition: all 0.3s ease;
+}
+
+.portfolio-filters li:hover,
+.portfolio-filters li.filter-active {
+  background: var(--custom-accent);
+  color: var(--custom-bg);
+}
+
+/* Back to top button */
+
+#scroll-top {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--custom-accent-dark);
+  color: white;
+  border: 2px solid var(--custom-accent);
+  box-shadow: 0 6px 18px rgba(214, 95, 145, 0.35);
+  transition: all 0.3s ease;
+}
+
+#scroll-top:hover {
+  background: var(--custom-accent);
+  color: var(--custom-bg);
+  transform: translateY(-4px);
+}
+
+/* Footer */
+
+#footer {
+  border-top: 1px solid var(--custom-border);
+  padding-top: 40px;
+}
+
+/* Services lists */
+
+.services ul:not(.navmenu ul),
+.services ol {
+  padding: 20px 25px 20px 45px;
+  border-radius: 14px;
+  background: var(--custom-card-bg);
+  border: 1px solid var(--custom-border);
+  margin-bottom: 25px;
+}
+
+.services ul:not(.navmenu ul) li {
+  list-style: none;
+  position: relative;
+  padding: 8px 0;
+}
+
+.services ul:not(.navmenu ul) li::before {
+  content: "◆";
+  color: var(--custom-accent);
+  position: absolute;
+  left: -25px;
+}
+
+.services ol {
+  counter-reset: custom-counter;
+  list-style: none;
+}
+
+.services ol li {
+  counter-increment: custom-counter;
+  position: relative;
+  padding: 10px 0;
+}
+
+.services ol li::before {
+  content: counter(custom-counter);
+  position: absolute;
+  left: -30px;
+  color: var(--custom-accent);
+  font-weight: bold;
+}
+
+/* Nested lists */
+
+.services ul ul,
+.services ol ul,
+.services ul ol,
+.services ol ol {
+  background: rgba(244, 143, 177, 0.08);
+  border: none;
+  border-left: 3px solid var(--custom-accent);
+  border-radius: 8px;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  padding: 10px 20px 10px 35px;
+}
+
+/* Services table */
+
+.services table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 25px 0;
+  border: 1px solid var(--custom-border);
+}
+
+.services table th,
+.services table td {
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--custom-border);
+}
+
+.services table thead th {
+  background: var(--custom-accent-dark);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.services table tbody tr:nth-child(even) {
+  background: rgba(244, 143, 177, 0.08);
+}
+
+.services table tbody tr:nth-child(odd) {
+  background: var(--custom-card-bg);
+}
+
+.services table tbody tr:hover {
+  background: rgba(244, 143, 177, 0.18);
+  transition: background 0.3s ease;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  h3 { font-size: 1.4rem; }
+
+  .about,
+  .resume,
+  .portfolio {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .about .content,
+  .about .about-info,
+  .resume .resume-item,
+  .portfolio .portfolio-content {
+    padding: 18px;
+  }
+
+  .services table th,
+  .services table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
