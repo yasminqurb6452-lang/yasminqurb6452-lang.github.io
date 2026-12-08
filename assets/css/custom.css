@@ -665,3 +665,26 @@ input[type="submit"]:active {
     transform: rotate(65deg) translateY(-25px);
   }
 }
+/* Laboratory Work 11 - Form validation */
+
+.lw11-form .error-message {
+  display: block;
+  color: #ff6b6b;
+  font-size: 13px;
+  min-height: 20px;
+  margin-top: 5px;
+}
+
+.lw11-form .form-control.is-invalid {
+  border: 2px solid #ff4d4d !important;
+}
+
+.lw11-form .form-control.is-valid {
+  border: 2px solid #4caf50 !important;
+}
+
+.lw11-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
