@@ -688,3 +688,37 @@ input[type="submit"]:active {
   cursor: not-allowed;
   transform: none;
 }
+/* Laboratory Work 12 - Dynamic Skill Cards */
+
+.progress-page .skill-status-control-label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--custom-text);
+}
+
+.progress-page .skill-status-select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--custom-border);
+  border-radius: 8px;
+  background-color: var(--custom-bg);
+  color: var(--custom-text);
+}
+
+.progress-page .skill-status-select:focus {
+  border-color: var(--custom-accent);
+  box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.15);
+  outline: none;
+}
+
+.progress-page .skill-status-select option {
+  background-color: var(--custom-card-bg);
+  color: var(--custom-text);
+}
+
+.progress-page .xp-progress-fill {
+  transition: width 0.4s ease;
+}

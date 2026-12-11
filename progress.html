@@ -10,28 +10,23 @@
   <meta name="description" content="My skills and learning progress">
   <meta name="author" content="Yasmin Gurbanova">
 
-  <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   <link href="assets/css/custom.css" rel="stylesheet">
 </head>
 
 <body class="progress-page">
 
-  <!-- Header -->
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
@@ -57,7 +52,6 @@
 
   <main class="main">
 
-    <!-- Page Title -->
     <div class="page-title" data-aos="fade">
       <div class="heading">
         <div class="container">
@@ -67,7 +61,6 @@
       </div>
     </div>
 
-    <!-- Progress Section -->
     <section id="progress" class="progress-section section">
 
       <div class="container">
@@ -77,17 +70,17 @@
 
           <div class="progress-info-card">
             <h3>Total Experience</h3>
-            <p class="xp-number">350 <span>XP</span></p>
+            <p class="xp-number"><span id="totalXp">130</span> XP</p>
           </div>
 
           <div class="progress-info-card">
             <h3>Current Level</h3>
-            <p class="level-number">Level 4</p>
+            <p class="level-number" id="currentLevel">Level 2</p>
           </div>
 
           <div class="progress-info-card">
             <h3>Current Rank</h3>
-            <p class="rank-number">Professional</p>
+            <p class="rank-number" id="currentRank">Trainee</p>
           </div>
 
         </div>
@@ -97,15 +90,20 @@
 
           <div class="progress-heading">
             <h3>Experience Progress</h3>
-            <span>350 / 300 XP</span>
+            <span id="xpProgressText">80 / 100 XP toward Level 3</span>
           </div>
 
-          <div class="xp-progress-bar">
-            <div class="xp-progress-fill"></div>
+          <div class="xp-progress-bar"
+               role="progressbar"
+               aria-label="Experience progress"
+               aria-valuemin="0"
+               aria-valuemax="100"
+               aria-valuenow="80">
+            <div class="xp-progress-fill" id="xpProgressFill"></div>
           </div>
 
-          <p class="progress-message">
-            Congratulations! You have reached the Professional level.
+          <p class="progress-message" id="progressMessage">
+            You need 20 more XP to reach Level 3.
           </p>
 
         </div>
@@ -114,96 +112,42 @@
         <div class="skill-statistics" data-aos="fade-up" data-aos-delay="150">
 
           <div class="stat-card">
-            <h3>8</h3>
+            <h3 id="totalSkills">8</h3>
             <p>Total Skills</p>
           </div>
 
           <div class="stat-card">
-            <h3>3</h3>
+            <h3 id="completedSkills">3</h3>
             <p>Completed Skills</p>
           </div>
 
           <div class="stat-card">
-            <h3>37.5%</h3>
+            <h3 id="completionRate">37.5%</h3>
             <p>Completion Rate</p>
           </div>
 
         </div>
 
-        <!-- Skill Kanban Board -->
+        <!-- Dynamic Skill Kanban Board -->
         <div class="skill-board" data-aos="fade-up" data-aos-delay="200">
 
           <h2>My Skill Kanban</h2>
 
           <div class="skill-columns">
 
-            <!-- Planned Skills -->
             <div class="skill-column planned-column">
-
               <h3>Planned</h3>
-
-              <div class="skill-card">
-                <h4>Python Programming</h4>
-                <span class="skill-status">Planned</span>
-                <p>40 XP</p>
-              </div>
-
-              <div class="skill-card">
-                <h4>Machine Learning</h4>
-                <span class="skill-status">Planned</span>
-                <p>30 XP</p>
-              </div>
-
+              <div id="plannedSkills" class="skill-list"></div>
             </div>
 
-            <!-- In Progress Skills -->
             <div class="skill-column in-progress-column">
-
               <h3>In Progress</h3>
-
-              <div class="skill-card">
-                <h4>C++ Programming</h4>
-                <span class="skill-status">In Progress</span>
-                <p>60 XP</p>
-              </div>
-
-              <div class="skill-card">
-                <h4>Web Development</h4>
-                <span class="skill-status">In Progress</span>
-                <p>50 XP</p>
-              </div>
-
-              <div class="skill-card">
-                <h4>Data Structures</h4>
-                <span class="skill-status">In Progress</span>
-                <p>40 XP</p>
-              </div>
-
+              <div id="inProgressSkills" class="skill-list"></div>
             </div>
 
-            <!-- Completed Skills -->
             <div class="skill-column completed-column">
-
               <h3>Completed</h3>
-
-              <div class="skill-card">
-                <h4>HTML and CSS</h4>
-                <span class="skill-status">Completed</span>
-                <p>50 XP</p>
-              </div>
-
-              <div class="skill-card">
-                <h4>MATLAB</h4>
-                <span class="skill-status">Completed</span>
-                <p>40 XP</p>
-              </div>
-
-              <div class="skill-card">
-                <h4>Problem Solving</h4>
-                <span class="skill-status">Completed</span>
-                <p>40 XP</p>
-              </div>
-
+              <div id="completedSkillsList" class="skill-list"></div>
             </div>
 
           </div>
@@ -212,11 +156,9 @@
       </div>
 
     </section>
-    <!-- /Progress Section -->
 
   </main>
 
-  <!-- Footer -->
   <footer id="footer" class="footer dark-background">
     <div class="container">
 
@@ -236,20 +178,24 @@
     </div>
   </footer>
 
-  <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
     <i class="bi bi-arrow-up-short"></i>
   </a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
+  <!-- Vendor JavaScript Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
 
-  <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Laboratory Work 12 -->
+  <script src="assets/js/progress.js"></script>
 
 </body>
 </html>
